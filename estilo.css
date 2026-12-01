@@ -210,6 +210,18 @@ main, .rodape { position: relative; z-index: 2; }
   background: #25D366; color: #fff; box-shadow: 0 10px 30px rgb(0 0 0 / .35);
 }
 .whats svg { width: 30px; }
+.local { position: relative; padding: 8vh var(--gutter) 14vh; display: grid; justify-items: center; }
+.local-painel { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 3.4vw, 48px); align-items: center; }
+.local-endereco { font: 500 13px var(--f-dado); letter-spacing: .14em; text-transform: uppercase; color: var(--areia) !important; margin: 18px 0 24px; }
+.local-endereco::before { content: "◉ "; color: var(--cobre); }
+.local-mapa { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 1px solid rgb(233 220 198 / .18); background: var(--tinta); }
+.local-mapa iframe { width: 100%; height: 100%; border: 0; display: block; filter: saturate(.75) sepia(.12); }
+@media (max-width: 760px) {
+  .local { padding: 6vh 14px 12vh; }
+  .local-painel { grid-template-columns: 1fr; }
+  .local-mapa { aspect-ratio: 1 / 1; }
+  .local .botao { width: 100%; }
+}
 .rodape { padding: 0 var(--gutter) 110px; }
 .rodape-painel { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; color: rgb(233 220 198 / .7); font-size: 13px; border-top: 1px solid rgb(233 220 198 / .15); padding-top: 26px; }
 .rodape .marca { color: var(--marfim); }

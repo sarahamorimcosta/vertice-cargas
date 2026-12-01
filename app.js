@@ -8,6 +8,13 @@
     el.href = wa(el.dataset.whats || (S.whatsapp && S.whatsapp.mensagem) || "");
   });
 
+  /* ── Mapa da base (Google Maps, sem chave de API) ─────────────────── */
+  const end = S.endereco || {};
+  const busca = encodeURIComponent(end.mapa || end.texto || "");
+  document.querySelectorAll("[data-endereco]").forEach((el) => (el.textContent = end.texto || ""));
+  document.querySelectorAll("[data-mapa]").forEach((el) => (el.src = `https://www.google.com/maps?q=${busca}&z=13&output=embed`));
+  document.querySelectorAll("[data-rota]").forEach((el) => (el.href = `https://www.google.com/maps/dir/?api=1&destination=${busca}`));
+
   /* ── Viagem: em que cena estamos e quanto já andamos nela ─────────── */
   const cenas = [...document.querySelectorAll("[data-cena]")];
   const estado = () => {
